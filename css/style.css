@@ -1,0 +1,219 @@
+/* Additional custom styles beyond Bootstrap */
+:root {
+    --primary-red: #dc3545;
+    --dark-red: #b30000;
+    --light-red: #f8d7da;
+    --black: #000000;
+    --dark-gray: #212529;
+    --medium-gray: #343a40;
+    --light-gray: #495057;
+    --animation-duration: 0.6s;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--black);
+    opacity: 1;
+    transition: opacity 0.3s ease;
+}
+
+body.page-transitioning {
+    opacity: 0;
+}
+
+.card {
+    background-color: var(--dark-gray) !important;
+    border: 1px solid var(--primary-red) !important;
+}
+
+.card-header {
+    background-color: var(--dark-red) !important;
+    color: white !important;
+}
+
+.btn-primary {
+    background-color: var(--primary-red) !important;
+    border-color: var(--primary-red) !important;
+}
+
+.btn-success {
+    background-color: var(--dark-red) !important;
+    border-color: var(--dark-red) !important;
+}
+
+.class-row {
+    margin-bottom: 15px;
+    padding: 15px;
+    border-radius: 5px;
+    background-color: var(--medium-gray);
+    border-left: 3px solid var(--primary-red);
+    animation: slide-in 0.4s ease-out;
+}
+
+.form-label {
+    font-weight: 500;
+    color: #fff;
+}
+
+.display-6 {
+    font-size: 2rem;
+    font-weight: 600;
+    color: white;
+}
+
+#classFields, #classGoalFields {
+    max-height: 60vh;
+    overflow-y: auto;
+}
+
+.alert-info {
+    background-color: var(--medium-gray) !important;
+    color: white !important;
+    border: 1px solid var(--primary-red) !important;
+}
+
+.form-control, .form-select {
+    background-color: var(--light-gray) !important;
+    border: 1px solid var(--primary-red) !important;
+    color: white !important;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--dark-red) !important;
+    box-shadow: 0 0 0 0.25rem rgba(220, 53, 69, 0.25) !important;
+}
+
+/* Page transition animations */
+.container.fade-in {
+    animation: fade-in var(--animation-duration) ease-in-out;
+}
+
+@keyframes fade-in {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slide-in {
+    from { opacity: 0; transform: translateX(-20px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+/* Loading overlay */
+.page-loader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.9);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.page-loader.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.loader-content {
+    text-align: center;
+}
+
+.grade-letters {
+    font-size: 2.5rem;
+    display: flex;
+    justify-content: center;
+}
+
+.grade-letter {
+    color: white;
+    margin: 0 8px;
+    font-weight: bold;
+    animation: bounce-letter 1.2s infinite;
+}
+
+.grade-letter:nth-child(1) { animation-delay: 0s; }
+.grade-letter:nth-child(2) { animation-delay: 0.2s; }
+.grade-letter:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes bounce-letter {
+    0%, 100% { transform: translateY(0); color: white; }
+    50% { transform: translateY(-20px); color: var(--primary-red); }
+}
+
+.loader-text {
+    margin-top: 20px;
+    color: white;
+    font-size: 1.2rem;
+}
+
+/* Button animations */
+.btn {
+    transition: all 0.3s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.btn:active {
+    transform: translateY(1px);
+}
+
+/* Nav link animations */
+.nav-pills .nav-link {
+    position: relative;
+    overflow: hidden;
+}
+
+.nav-pills .nav-link::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--primary-red);
+    transition: width 0.3s ease;
+}
+
+.nav-pills .nav-link:hover::before {
+    width: 100%;
+}
+
+/* Pulse animation for the calcGPA button */
+@keyframes pulse {
+    0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(220, 53, 69, 0.7); }
+    70% { transform: scale(1.05); box-shadow: 0 0 0 10px rgba(220, 53, 69, 0); }
+    100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(220, 53, 69, 0); }
+}
+
+.btn-success {
+    animation: pulse 2s infinite;
+}
+
+/* Form field focus animation */
+.form-control:focus, .form-select:focus {
+    transform: translateY(-2px);
+    transition: transform 0.3s ease;
+}
+
+@media (max-width: 768px) {
+    .class-row .row {
+        flex-direction: column;
+    }
+    
+    .class-row .col-md-5, 
+    .class-row .col-md-3, 
+    .class-row .col-md-4 {
+        margin-bottom: 10px;
+    }
+}

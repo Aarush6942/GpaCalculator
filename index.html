@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GPA Calculator</title>
+    
+    <!-- Standard Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Custom CSS (Relative path for GitHub Pages) -->
+    <link href="css/style.css" rel="stylesheet">
+
+    <style>
+    :root {
+        --primary-red: #dc3545;
+        --dark-red: #b30000;
+        --black: #000000;
+        --dark-gray: #212529;
+        --medium-gray: #343a40;
+        --light-gray: #495057;
+    }
+    body {
+        background-color: var(--black);
+    }
+    .card {
+        background-color: var(--dark-gray) !important;
+        border: 1px solid var(--primary-red) !important;
+    }
+    .card-header {
+        background-color: var(--dark-red) !important;
+        color: white !important;
+    }
+    .btn-primary {
+        background-color: var(--primary-red) !important;
+        border-color: var(--primary-red) !important;
+    }
+    .btn-success {
+        background-color: var(--dark-red) !important;
+        border-color: var(--dark-red) !important;
+    }
+    .class-row {
+        background-color: var(--medium-gray);
+        border-left: 3px solid var(--primary-red);
+        padding: 15px;
+        border-radius: 5px;
+    }
+    .alert-info {
+        background-color: var(--medium-gray) !important;
+        color: white !important;
+        border: 1px solid var(--primary-red) !important;
+    }
+    .form-control, .form-select {
+        background-color: var(--light-gray) !important;
+        border: 1px solid var(--primary-red) !important;
+        color: white !important;
+    }
+    </style>
+</head>
+<body>
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="card shadow">
+                    <div class="card-header">
+                        <h1 class="text-center mb-3">GPA Calculator</h1>
+                        <ul class="nav nav-pills nav-fill mb-0">
+                            <li class="nav-item">
+                                <a class="nav-link active" href="index.html">Calculate GPA</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="goal.html">GPA Goal</a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-4">
+                            <p class="lead text-center">Enter the number of classes and calculate your weighted and unweighted GPA.</p>
+                        </div>
+
+                        <!-- Number of Classes Input -->
+                        <div class="form-group mb-4">
+                            <label for="numClasses" class="form-label">Number of Classes:</label>
+                            <div class="input-group">
+                                <input type="number" class="form-control" id="numClasses" min="1" value="4">
+                                <button class="btn btn-primary" id="generateFields">Generate Fields</button>
+                            </div>
+                        </div>
+
+                        <form id="gpaForm" class="mb-4">
+                            <div id="classFields" class="mb-4">
+                                <!-- Dynamic class input fields inserted via js/script.js -->
+                            </div>
+                            
+                            <div class="d-grid gap-2">
+                                <button type="button" id="calculateBtn" class="btn btn-success">Calculate GPA</button>
+                            </div>
+                        </form>
+
+                        <!-- Results Section -->
+                        <div id="resultsSection" class="mt-4 d-none">
+                            <div class="alert alert-info">
+                                <div class="row text-center">
+                                    <div class="col-md-6 mb-2">
+                                        <h4>Unweighted GPA:</h4>
+                                        <p id="unweightedGPA" class="display-6 mb-0">0.00</p>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <h4>Weighted GPA:</h4>
+                                        <p id="weightedGPA" class="display-6 mb-0">0.00</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Error Messages -->
+                        <div id="errorMessages" class="alert alert-danger mt-3 d-none">
+                            <p id="errorText" class="mb-0"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Relative Script Paths -->
+    <script src="js/animations.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>
