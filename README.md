@@ -14,7 +14,7 @@ A dynamic web-based GPA calculator that empowers students to track and optimize 
 ## Technologies Used
 
 - HTML5/CSS3 for responsive design
-- JavaScript for interactive calculations
+- JavaScript for interactive calculations 
 - Bootstrap for mobile-friendly interface
 - Flask for the backend server
 
